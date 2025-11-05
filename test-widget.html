@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget Integration Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .feature {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 CEREBULB AI Chatbot</h1>
+        <p>Welcome to our demo website! Try our AI chatbot by clicking the chat button in the bottom-right corner.</p>
+        
+        <div class="feature">
+            <h3>🚀 Intelligent Conversations</h3>
+            <p>Our AI chatbot can help you with various questions and provide instant support.</p>
+        </div>
+        
+        <div class="feature">
+            <h3>📚 Knowledge Base</h3>
+            <p>Powered by advanced RAG technology for accurate and contextual responses.</p>
+        </div>
+        
+        <div class="feature">
+            <h3>🎨 Customizable</h3>
+            <p>Easy to integrate and customize to match your brand and requirements.</p>
+        </div>
+        
+        <p><strong>Try asking the chatbot:</strong></p>
+        <ul style="text-align: left; display: inline-block;">
+            <li>"What is CEREBULB?"</li>
+            <li>"How does the chatbot work?"</li>
+            <li>"Tell me about your features"</li>
+            <li>"What can you help me with?"</li>
+        </ul>
+    </div>
+
+    <!-- CEREBULB Chatbot Widget Integration -->
+    <script>
+        window.CEREBULB_CONFIG = {
+            botId: "89a6433d-bba2-4f00-b644-0e28ad764c3c", // Replace with your actual bot ID
+            apiUrl: "http://localhost:8000",
+            position: "bottom-right",
+            primaryColor: "#6366f1",
+            title: "CEREBULB Assistant",
+            theme: "light"
+        };
+    </script>
+    <script src="http://localhost:8000/static/js/widget.js" defer></script>
+</body>
+</html>

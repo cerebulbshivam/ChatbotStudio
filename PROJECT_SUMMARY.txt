@@ -1,0 +1,225 @@
+================================================================================
+                    INTELLICHATBOT - PROJECT SUMMARY
+================================================================================
+
+PROJECT OVERVIEW:
+An extensible AI chatbot system that allows organizations to deploy multiple
+chatbots with individual knowledge bases for their clients. Each chatbot uses
+RAG (Retrieval-Augmented Generation) for context-aware responses.
+
+KEY FEATURES:
+✓ Multi-tenant chatbot management
+✓ Support for PDF, DOCX, CSV, Excel, JSON, TXT, and website content
+✓ FAISS vector store for fast semantic search
+✓ GROQ LLM integration (llama-3.1-8b-instant)
+✓ RESTful API with FastAPI
+✓ Embeddable widget for client websites
+✓ Isolated knowledge bases per chatbot
+✓ Conversation history tracking
+
+================================================================================
+
+PROJECT STRUCTURE:
+
+IntelliChatBot/
+├── api/                      # API Routes
+│   ├── chatbot_routes.py    # Chatbot CRUD operations
+│   ├── document_routes.py   # Document upload & management
+│   └── chat_routes.py       # Chat message handling
+│
+├── services/                 # Business Logic
+│   ├── chatbot_service.py   # Chatbot operations
+│   ├── document_service.py  # Document processing
+│   └── chat_service.py      # RAG pipeline & chat logic
+│
+├── utils/                    # Utilities
+│   ├── document_processor.py  # File parsing & chunking
+│   ├── vector_store.py        # FAISS vector operations
+│   └── llm_manager.py         # LLM interactions
+│
+├── config.py                 # Configuration management
+├── database.py               # Database setup
+├── models.py                 # SQLAlchemy models
+├── schemas.py                # Pydantic schemas
+├── main.py                   # Application entry point
+├── widget.html               # Embeddable chatbot widget
+├── example_usage.py          # Example/demo script
+│
+├── README.md                 # Main documentation
+├── QUICKSTART.md             # Quick start guide
+├── TECH_STACK.md             # Technology details
+├── INTEGRATION_GUIDE.md      # Client integration guide
+│
+├── requirements.txt          # Python dependencies
+├── .env                      # Environment variables (configured)
+├── setup.bat                 # Windows setup script
+└── run.bat                   # Windows run script
+
+================================================================================
+
+TECHNOLOGY STACK:
+
+Backend:
+- FastAPI (Web framework)
+- Uvicorn (ASGI server)
+- SQLAlchemy (ORM)
+- SQLite (Database)
+
+AI/ML:
+- LangChain (LLM framework)
+- GROQ API (LLM inference)
+- Sentence Transformers (Embeddings)
+- FAISS (Vector similarity search)
+
+Document Processing:
+- PyPDF (PDF extraction)
+- python-docx (Word processing)
+- openpyxl (Excel handling)
+- pandas (CSV & data processing)
+- BeautifulSoup4 (Web scraping)
+
+================================================================================
+
+HOW IT WORKS:
+
+1. CHATBOT CREATION:
+   - Organization creates chatbot via API
+   - Each chatbot gets unique bot_id
+   - Isolated vector store and storage
+
+2. KNOWLEDGE BASE INGESTION:
+   - Upload documents (PDF, DOCX, CSV, Excel, JSON, TXT)
+   - Add website URLs for content extraction
+   - Documents are parsed and split into chunks
+   - Chunks converted to embeddings
+   - Stored in FAISS vector store
+
+3. CHAT INTERACTION:
+   - User sends message with bot_id
+   - System searches vector store for relevant context
+   - Top-K most similar chunks retrieved
+   - LLM generates response using context
+   - Conversation saved to database
+
+4. WEBSITE INTEGRATION:
+   - Client embeds widget.html on their website
+   - Widget configured with their unique bot_id
+   - Real-time chat with their custom knowledge base
+
+================================================================================
+
+API ENDPOINTS:
+
+Chatbot Management:
+- POST   /api/chatbots/              Create chatbot
+- GET    /api/chatbots/              List all chatbots
+- GET    /api/chatbots/{id}          Get chatbot details
+- PUT    /api/chatbots/{id}          Update chatbot
+- DELETE /api/chatbots/{id}          Delete chatbot
+- GET    /api/chatbots/{id}/stats    Knowledge base statistics
+
+Document Management:
+- POST   /api/documents/{id}/upload  Upload document
+- GET    /api/documents/{id}         List documents
+- DELETE /api/documents/{doc_id}     Delete document
+- POST   /api/documents/{id}/website Add website source
+- GET    /api/documents/{id}/websites List websites
+
+Chat:
+- POST   /api/chat/                  Send message to chatbot
+
+================================================================================
+
+CONFIGURATION (.env):
+
+GROQ_API_KEY=
+DEFAULT_LLM_MODEL=llama-3.1-8b-instant
+EMBEDDING_MODEL=all-MiniLM-L6-v2
+
+VECTOR_DIMENSION=384
+CHUNK_SIZE=1000
+CHUNK_OVERLAP=200
+TOP_K_RESULTS=5
+SIMILARITY_THRESHOLD=0.7
+
+DATABASE_URL=sqlite:///./chatbot.db
+SERVER_HOST=0.0.0.0
+SERVER_PORT=8000
+
+================================================================================
+
+USAGE WORKFLOW FOR CLIENTS:
+
+Step 1: Organization creates chatbot for client
+        → Uploads client's FAQs, manuals, product docs
+        → Adds client's website content
+        → Provides client with unique bot_id
+
+Step 2: Client embeds widget on their website
+        → Copies widget code
+        → Replaces bot_id with their assigned ID
+        → Pastes before </body> tag
+
+Step 3: End users interact with chatbot
+        → Ask questions
+        → Get AI-powered answers from knowledge base
+        → Context-aware responses
+
+================================================================================
+
+GETTING STARTED:
+
+1. Install dependencies:
+   > setup.bat    (or)    pip install -r requirements.txt
+
+2. Start server:
+   > run.bat      (or)    python main.py
+
+3. Access API documentation:
+   http://localhost:8000/docs
+
+4. Run example:
+   > python example_usage.py
+
+5. Create your first chatbot and start uploading documents!
+
+================================================================================
+
+KEY ADVANTAGES:
+
+✓ Extensible: Easy to add new chatbots
+✓ Isolated: Each chatbot has its own knowledge base
+✓ Scalable: Can handle multiple clients/chatbots
+✓ Smart: RAG ensures accurate, context-aware responses
+✓ Easy Integration: Simple widget for any website
+✓ Flexible: Supports multiple document formats
+✓ Persistent: All data and conversations stored in database
+✓ Customizable: Each chatbot can have custom configurations
+
+================================================================================
+
+DOCUMENTATION FILES:
+
+- README.md              Full documentation and usage guide
+- QUICKSTART.md          Get started in 5 minutes
+- TECH_STACK.md          Detailed technology stack and architecture
+- INTEGRATION_GUIDE.md   How clients integrate the chatbot
+- PROJECT_SUMMARY.txt    This file - quick reference
+
+For detailed information, refer to the respective documentation files.
+
+================================================================================
+
+SUPPORT & RESOURCES:
+
+- API Docs:  http://localhost:8000/docs
+- Health:    http://localhost:8000/health
+- Examples:  example_usage.py
+- Widget:    widget.html
+
+================================================================================
+
+                        Project Created Successfully!
+                    Ready to deploy AI chatbots for clients!
+
+================================================================================

@@ -1,0 +1,25 @@
+﻿======================================================================
+ALL CHATBOTS AND STATS
+======================================================================
+
+Bot: JJM utility Assistant
+  ID: 2
+  Bot ID: 826ae4ff-2925-43ed-97eb-c77222ce7e71
+  Active: True
+  Documents: 1
+    - SOP-JJM-PI-Automation-Utility.pdf (6 chunks)
+  Websites: 0
+  Vector Store: 6 vectors, 6 chunks
+
+Bot: Cerebulb Intro
+  ID: 3
+  Bot ID: c00cef1a-df19-44a1-a103-52dcb71df4ab
+  Active: True
+  Documents: 0
+  Websites: 2
+    - https://www.cerebulb.com
+      Status: completed, Pages: 0, Chunks: 100
+    - https://www.cerebulb.com
+      Status: completed, Pages: 0, Chunks: 100
+  Vector Store: 100 vectors, 100 chunks
+

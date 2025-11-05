@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerebulb India - AI Chatbot Platform</title>
+    <link rel="stylesheet" href="/static/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">C</div>
+                <div class="logo-text">
+                    <h1>Cerebulb India Pvt Ltd</h1>
+                    <p>AI-Powered Chatbot Platform</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <div class="stats-mini">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalBotsHeader">0</div>
+                        <div class="stat-label">Total Bots</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="activeBotsHeader">0</div>
+                        <div class="stat-label">Active</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Dashboard Stats -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div>
+                        <h3 id="totalBots">0</h3>
+                        <p>Total Chatbots</p>
+                    </div>
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                        🤖
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div>
+                        <h3 id="activeBots">0</h3>
+                        <p>Active Chatbots</p>
+                    </div>
+                    <div class="stat-icon" style="background: #c6f6d5; color: #22543d;">
+                        ✓
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div>
+                        <h3 id="totalDocuments">0</h3>
+                        <p>Total Documents</p>
+                    </div>
+                    <div class="stat-icon" style="background: #bee3f8; color: #2c5282;">
+                        📄
+                    </div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-card-header">
+                    <div>
+                        <h3 id="totalChunks">0</h3>
+                        <p>Knowledge Chunks</p>
+                    </div>
+                    <div class="stat-icon" style="background: #feebc8; color: #7c2d12;">
+                        🧠
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Content Header -->
+            <div class="content-header">
+                <h2>Manage Chatbots</h2>
+                <button class="btn btn-primary" onclick="openCreateModal()">
+                    ➕ Create New Chatbot
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('all')">All Chatbots</button>
+                <button class="tab" onclick="switchTab('active')">Active</button>
+                <button class="tab" onclick="switchTab('inactive')">Inactive</button>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <div id="chatbotsContainer" class="chatbot-grid">
+                    <!-- Chatbots will be loaded here -->
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyState" class="empty-state" style="display: none;">
+                    <div class="empty-icon">🤖</div>
+                    <h3>No chatbots yet</h3>
+                    <p>Create your first AI chatbot to get started</p>
+                    <button class="btn btn-primary" onclick="openCreateModal()">
+                        Create First Chatbot
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Chatbot Modal -->
+    <div id="createModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Chatbot</h2>
+                <button class="close-modal" onclick="closeCreateModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="createChatbotForm">
+                    <div class="form-group">
+                        <label for="botName">Chatbot Name *</label>
+                        <input type="text" id="botName" class="form-control" placeholder="e.g., Customer Support Bot"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="botDescription">Description</label>
+                        <textarea id="botDescription" class="form-control"
+                            placeholder="Describe what this chatbot will do..."></textarea>
+                    </div>
+
+                    <div id="creationProgress" class="progress-container" style="display: none;">
+                        <div class="progress-bar">
+                            <div id="progressFill" class="progress-fill"></div>
+                        </div>
+                        <div class="progress-status">
+                            <div class="status-text">
+                                <span class="spinner"></span>
+                                <span id="statusText">Creating chatbot...</span>
+                            </div>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeCreateModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" onclick="createChatbot(event)" id="createBtn">
+                    Create Chatbot
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Documents Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload Documents</h2>
+                <button class="close-modal" onclick="closeUploadModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="file-upload-area" id="dropZone">
+                    <div class="upload-icon">📤</div>
+                    <h3>Drag & Drop Files Here</h3>
+                    <p style="margin: 0.5rem 0;">or</p>
+                    <button type="button" class="btn btn-primary"
+                        onclick="document.getElementById('fileInput').click()">
+                        Browse Files
+                    </button>
+                    <input type="file" id="fileInput" multiple style="display: none;"
+                        onchange="handleFiles(this.files)">
+                    <p style="margin-top: 1rem; font-size: 0.85rem; color: #718096;">
+                        Supported: PDF, DOCX, CSV, Excel, JSON, TXT
+                    </p>
+                </div>
+
+                <div id="fileList" class="file-list"></div>
+
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label for="websiteUrl">Or Add Website URL</label>
+                    <div style="display: flex; gap: 0.5rem; flex-direction: column;">
+                        <input type="url" id="websiteUrl" class="form-control" placeholder="https://example.com">
+
+                        <div
+                            style="display: flex; gap: 1rem; align-items: center; padding: 0.75rem; background: #f7fafc; border-radius: 8px;">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin: 0;">
+                                <input type="checkbox" id="crawlEntireSite" checked style="width: auto;">
+                                <span style="font-size: 0.9rem; font-weight: 500;">🕷️ Crawl Entire Website</span>
+                            </label>
+                            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                <label for="maxPages" style="font-size: 0.9rem; margin: 0;">Max Pages:</label>
+                                <input type="number" id="maxPages" value="50" min="1" max="200"
+                                    style="width: 70px; padding: 0.25rem 0.5rem; border: 1px solid #e2e8f0; border-radius: 4px;">
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" onclick="addWebsite()">🚀 Add Website</button>
+
+                        <p style="margin: 0.5rem 0 0 0; font-size: 0.8rem; color: #718096;">
+                            💡 <strong>Tip:</strong> When "Crawl Entire Website" is enabled, all linked pages will be
+                            automatically discovered and indexed!
+                        </p>
+                    </div>
+                </div>
+
+                <div id="uploadProgress" class="progress-container" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="uploadProgressFill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-status">
+                        <div class="status-text">
+                            <span class="spinner"></span>
+                            <span id="uploadStatusText">Uploading...</span>
+                        </div>
+                        <span id="uploadProgressPercent">0%</span>
+                    </div>
+                </div>
+
+                <!-- Crawl Progress Display -->
+                <div id="crawlProgress"
+                    style="display: none; margin-top: 1rem; padding: 1rem; background: #f7fafc; border-radius: 8px; border-left: 4px solid #667eea;">
+                    <h4 style="margin: 0 0 0.5rem 0; color: #667eea; font-size: 0.9rem;">🕷️ Crawling Website...</h4>
+                    <div id="crawlStats" style="font-size: 0.85rem; color: #4a5568; margin-bottom: 0.5rem;">
+                        <div>📄 <strong>Pages Crawled:</strong> <span id="pagesCrawled">0</span> / <span
+                                id="maxPagesLimit">50</span></div>
+                        <div>📦 <strong>Total Chunks:</strong> <span id="totalChunksProcessed">0</span></div>
+                    </div>
+                    <div id="crawlLog"
+                        style="max-height: 150px; overflow-y: auto; background: white; padding: 0.5rem; border-radius: 4px; font-family: monospace; font-size: 0.75rem; line-height: 1.4;">
+                        <!-- Log messages will appear here -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeUploadModal()">Cancel</button>
+                <button type="button" class="btn btn-success" onclick="uploadFiles()" id="uploadBtn">
+                    Upload Documents
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detailsBotName">Chatbot Details</h2>
+                <button class="close-modal" onclick="closeDetailsModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Bot ID</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <input type="text" id="detailsBotId" class="form-control" readonly>
+                        <button type="button" class="btn btn-sm" onclick="copyBotId()">📋 Copy</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <p id="detailsDescription" style="color: #718096;"></p>
+                </div>
+
+                <div class="form-group">
+                    <label>Knowledge Base Statistics</label>
+                    <div class="dashboard-grid" style="margin-top: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background: var(--light); border-radius: 8px;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary);"
+                                id="detailsDocuments">0</div>
+                            <div style="font-size: 0.75rem; color: #718096;">Documents</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--light); border-radius: 8px;">
+                            <div style="font-size: 1.5rem; font-weight: bold; color: var(--success);"
+                                id="detailsChunks">0</div>
+                            <div style="font-size: 0.75rem; color: #718096;">Chunks</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Integration Code</label>
+                    <textarea class="form-control" id="integrationCode" readonly
+                        style="font-family: monospace; font-size: 0.85rem;"></textarea>
+                    <button type="button" class="btn btn-sm" onclick="copyIntegrationCode()"
+                        style="margin-top: 0.5rem;">
+                        📋 Copy Code
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn" onclick="closeDetailsModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Processing...</h3>
+            <p id="loadingMessage">Please wait</p>
+        </div>
+    </div>
+
+    <script src="/static/js/admin.js"></script>
+</body>
+
+</html>

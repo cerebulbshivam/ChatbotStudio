@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cerebulb India - Demo Website with AI Chatbot</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <h1>🧠 Cerebulb India</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to Cerebulb India</h1>
+                <p class="hero-subtitle">Your Partner in Digital Innovation</p>
+                <p class="hero-description">
+                    We provide cutting-edge AI solutions, web development, and digital transformation services
+                    to help your business thrive in the digital age.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#services" class="btn btn-primary">Our Services</a>
+                    <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">About Cerebulb India</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="card-icon">🚀</div>
+                    <h3>Innovation First</h3>
+                    <p>We leverage the latest technologies to deliver innovative solutions that drive real business
+                        results.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">💼</div>
+                    <h3>Client-Centric</h3>
+                    <p>Your success is our priority. We work closely with you to understand and meet your unique needs.
+                    </p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">⚡</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Time is money. We deliver high-quality solutions quickly without compromising on excellence.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section section-alt" id="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3>AI Chatbots</h3>
+                    <p>Custom AI-powered chatbots that enhance customer engagement and automate support.</p>
+                    <ul class="service-features">
+                        <li>✓ Multi-tenant architecture</li>
+                        <li>✓ Custom knowledge bases</li>
+                        <li>✓ Easy integration</li>
+                        <li>✓ Real-time analytics</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Web Development</h3>
+                    <p>Modern, responsive websites that deliver exceptional user experiences.</p>
+                    <ul class="service-features">
+                        <li>✓ Responsive design</li>
+                        <li>✓ Fast performance</li>
+                        <li>✓ SEO optimized</li>
+                        <li>✓ CMS integration</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <h3>Digital Solutions</h3>
+                    <p>Comprehensive digital transformation services to modernize your business.</p>
+                    <ul class="service-features">
+                        <li>✓ Process automation</li>
+                        <li>✓ Data analytics</li>
+                        <li>✓ Cloud migration</li>
+                        <li>✓ API development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>contact@cerebulb.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📱</span>
+                        <span>+91 1234567890</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>India</span>
+                    </div>
+                    <p class="contact-note">
+                        <strong>Try our AI Assistant!</strong><br>
+                        Click the chat icon in the bottom-right corner to interact with our intelligent chatbot.
+                        It can answer questions about our services, pricing, and more!
+                    </p>
+                </div>
+                <div class="contact-form-container">
+                    <form class="contact-form" onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Cerebulb India Pvt Ltd. All rights reserved.</p>
+            <p class="footer-note">
+                This demo website showcases our AI chatbot integration. The chatbot uses RAG technology to provide
+                intelligent responses based on custom knowledge bases.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- CHATBOT INTEGRATION - START -->
+    <!-- ============================================ -->
+
+    <!-- Cerebulb AI Chatbot Integration -->
+    <!-- Cerebulb AI Chatbot Integration -->
+    <script src="http://localhost:8000/static/js/widget.js"></script>
+    <script>
+        IntelliChatBot.config({
+            apiUrl: 'http://localhost:8000/api',
+            botId: 'c00cef1a-df19-44a1-a103-52dcb71df4ab',
+            title: 'Cerebulb Intro'
+        });
+    </script>
+
+    <!-- ============================================ -->
+    <!-- CHATBOT INTEGRATION - END -->
+    <!-- ============================================ -->
+
+    <!-- Demo Page Scripts -->
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.\n\nTip: Try chatting with our AI assistant using the chat icon in the bottom-right corner!');
+            event.target.reset();
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Show welcome message after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                console.log('🤖 Cerebulb AI Chatbot is ready!');
+                console.log('Click the chat icon in the bottom-right corner to start chatting.');
+            }, 1000);
+        });
+    </script>
+</body>
+
+</html>
